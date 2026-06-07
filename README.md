@@ -13,17 +13,12 @@ The repository is designed to run in two modes:
 
 ## Preview
 
-Add a Web UI screenshot to:
+The demo produces an evaluation report comparing base-model predictions with
+LoRA-adapted predictions.
 
-```text
-docs/assets/web-ui.png
-```
+![Before-after comparison report](docs/assets/comparison-report.png)
 
-Then the preview can be shown directly in this README:
-
-```md
-![Web UI preview](docs/assets/web-ui.png)
-```
+Additional Web UI screenshots can be added under `docs/assets/`.
 
 ## Features
 
