@@ -11,6 +11,20 @@ The repository is designed to run in two modes:
 - **Real VLM mode**: loads a local Qwen2.5-VL model with CUDA and evaluates a
   LoRA/QLoRA adapter.
 
+## Preview
+
+Add a Web UI screenshot to:
+
+```text
+docs/assets/web-ui.png
+```
+
+Then the preview can be shown directly in this README:
+
+```md
+![Web UI preview](docs/assets/web-ui.png)
+```
+
 ## Features
 
 - JSONL schema for image-question-answer samples.
