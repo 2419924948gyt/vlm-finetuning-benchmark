@@ -13,12 +13,18 @@ The repository is designed to run in two modes:
 
 ## Preview
 
-The demo produces an evaluation report comparing base-model predictions with
-LoRA-adapted predictions.
+The Gradio UI supports built-in examples, image-question answering, per-sample
+metrics, and before/after comparison reports.
+
+![Web UI](docs/assets/web-ui.png)
+
+Current-answer metrics:
+
+![Current answer metrics](docs/assets/current-answer-metrics.png)
+
+Base-vs-adapter comparison report:
 
 ![Before-after comparison report](docs/assets/comparison-report.png)
-
-Additional Web UI screenshots can be added under `docs/assets/`.
 
 ## Features
 
@@ -308,4 +314,5 @@ Large checkpoints, raw training logs, and model weights are ignored by
 
 ## License
 
-Add a license file before publishing if this repository will be distributed.
+This project is released under the MIT License. See [LICENSE](LICENSE) for
+details.
