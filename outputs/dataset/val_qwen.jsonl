@@ -1,0 +1,1 @@
+{"messages": [{"role": "user", "content": [{"type": "image", "image": "images/sample_002.png"}, {"type": "text", "text": "Is there a visible water-body expansion?"}]}, {"role": "assistant", "content": [{"type": "text", "text": "No obvious water-body expansion is visible."}]}], "category": "remote_sensing_change"}

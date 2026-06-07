@@ -1,0 +1,2 @@
+{"question":"What changed in the highlighted region?","prediction":"A new building-like structure appears in the post-event image.","reference":"A new building-like structure appears in the post-event image.","category":"remote_sensing_change","model":"Qwen2.5-VL-3B-Instruct/LoRA-demo"}
+{"question":"Is there a visible water-body expansion?","prediction":"No obvious water-body expansion is visible.","reference":"No obvious water-body expansion is visible.","category":"remote_sensing_change","model":"Qwen2.5-VL-3B-Instruct/LoRA-demo"}

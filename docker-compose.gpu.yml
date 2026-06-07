@@ -1,0 +1,52 @@
+services:
+  vlm-benchmark-gpu:
+    build:
+      context: .
+      dockerfile: Dockerfile.gpu
+    ports:
+      - "7862:7862"
+    environment:
+      - HF_HOME=/models/huggingface
+      - HUGGINGFACE_HUB_CACHE=/models/huggingface/hub
+      - TRANSFORMERS_CACHE=/models/huggingface/hub
+      - MODELSCOPE_CACHE=/models/modelscope
+      - MODELSCOPE_CACHE_DIR=/models/modelscope
+      - QWEN_MODEL_PATH=/models/modelscope/hub/models/Qwen/Qwen2___5-VL-3B-Instruct
+      - CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0}
+    volumes:
+      - .:/workspace/vlm_finetune_benchmark
+      - ${HF_CACHE_DIR}:/models/huggingface
+      - ${MODELSCOPE_CACHE_DIR}:/models/modelscope
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    command: ["python", "app.py", "--host", "0.0.0.0", "--port", "7862"]
+
+  vlm-benchmark-shell:
+    build:
+      context: .
+      dockerfile: Dockerfile.gpu
+    environment:
+      - HF_HOME=/models/huggingface
+      - HUGGINGFACE_HUB_CACHE=/models/huggingface/hub
+      - TRANSFORMERS_CACHE=/models/huggingface/hub
+      - MODELSCOPE_CACHE=/models/modelscope
+      - MODELSCOPE_CACHE_DIR=/models/modelscope
+      - QWEN_MODEL_PATH=/models/modelscope/hub/models/Qwen/Qwen2___5-VL-3B-Instruct
+      - CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0}
+    volumes:
+      - .:/workspace/vlm_finetune_benchmark
+      - ${HF_CACHE_DIR}:/models/huggingface
+      - ${MODELSCOPE_CACHE_DIR}:/models/modelscope
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    command: ["bash"]

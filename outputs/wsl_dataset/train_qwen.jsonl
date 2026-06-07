@@ -1,0 +1,1 @@
+{"messages": [{"role": "user", "content": [{"type": "image", "image": "images/sample_001.jpg"}, {"type": "text", "text": "What changed in the highlighted region?"}]}, {"role": "assistant", "content": [{"type": "text", "text": "A new building-like structure appears in the post-event image."}]}], "category": "remote_sensing_change"}

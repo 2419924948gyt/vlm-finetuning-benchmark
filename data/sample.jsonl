@@ -1,0 +1,2 @@
+{"image":"images/sample_001.png","question":"What changed in the highlighted region?","answer":"A new building-like structure appears in the post-event image.","category":"remote_sensing_change"}
+{"image":"images/sample_002.png","question":"Is there a visible water-body expansion?","answer":"No obvious water-body expansion is visible.","category":"remote_sensing_change"}

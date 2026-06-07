@@ -1,0 +1,9 @@
+-r requirements.txt
+torch
+transformers==4.51.3
+peft
+accelerate
+datasets
+qwen-vl-utils
+bitsandbytes
+pillow

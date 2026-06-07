@@ -1,0 +1,1 @@
+llamafactory-cli train --model_name_or_path Qwen/Qwen2.5-VL-3B-Instruct --stage sft --do_train true --finetuning_type lora --dataset_dir . --dataset data/train.jsonl --eval_dataset data/val.jsonl --learning_rate 0.0001 --num_train_epochs 3 --output_dir outputs/qwen_vl_lora

@@ -1,0 +1,46 @@
+# Local environment
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Model/checkpoint artifacts
+outputs/qwen2_5_vl_3b_qlora/
+outputs/qwen_vl_lora/
+outputs/**/checkpoint-*/
+outputs/**/runs/
+outputs/**/*.safetensors
+outputs/**/*.bin
+outputs/**/*.pt
+outputs/**/*.pth
+
+# Large or noisy training logs
+outputs/qwen_train.log
+outputs/**/logging.jsonl
+outputs/**/args.json
+outputs/**/trainer_state.json
+
+# Keep lightweight demo reports/results
+!outputs/
+!outputs/.gitkeep
+!outputs/eval_mock.md
+!outputs/eval_report.md
+!outputs/comparison_report.md
+!outputs/eval_qwen_base.md
+!outputs/comparison_qwen_lora.md
+!outputs/qwen_real_run_summary.md
+!outputs/predictions_mock.jsonl
+!outputs/predictions_qwen_base.jsonl
+!outputs/predictions_qwen_lora.jsonl
+!outputs/dataset/
+!outputs/dataset/*.jsonl
+!outputs/training/
+!outputs/training/*.ps1
+!outputs/training/*.json
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
