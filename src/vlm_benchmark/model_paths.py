@@ -52,6 +52,9 @@ def model_source_status() -> dict[str, str | bool]:
 
 def _looks_like_model_dir(path: Path) -> bool:
     expanded = path.expanduser()
-    if not expanded.exists() or not expanded.is_dir():
+    try:
+        if not expanded.exists() or not expanded.is_dir():
+            return False
+    except OSError:
         return False
     return any((expanded / name).exists() for name in ("config.json", "model.safetensors.index.json"))

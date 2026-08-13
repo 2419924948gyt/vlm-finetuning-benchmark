@@ -67,7 +67,7 @@ def answer_image(
 
     metrics = {}
     if reference.strip():
-        metrics = evaluate_answer(prediction.prediction, reference.strip()).to_dict()
+        metrics = evaluate_answer(prediction.prediction, reference.strip(), question.strip()).to_dict()
 
     payload = {
         "backend": prediction.backend,
@@ -87,6 +87,9 @@ def answer_image(
             ["bleu1", metrics["bleu1"]],
             ["bleu4", metrics["bleu4"]],
             ["rouge_l", metrics["rouge_l"]],
+            ["polarity_correct", metrics["polarity_correct"]],
+            ["change_type_correct", metrics["change_type_correct"]],
+            ["unsupported_visual_term_rate", metrics["hallucination_rate"]],
         ]
     return prediction.prediction, json.dumps(payload, ensure_ascii=False, indent=2), _read_report(), metric_rows
 
@@ -195,7 +198,18 @@ def build_app() -> gr.Blocks:
                     interactive=False,
                 )
                 prediction_table = gr.Dataframe(
-                    headers=["Question", "Category", "Exact", "Char F1", "BLEU-1", "BLEU-4", "ROUGE-L"],
+                    headers=[
+                        "Question",
+                        "Category",
+                        "Exact",
+                        "Char F1",
+                        "BLEU-1",
+                        "BLEU-4",
+                        "ROUGE-L",
+                        "Polarity",
+                        "Change Type",
+                        "Unsupported Terms",
+                    ],
                     value=prediction_metric_rows(),
                     label="Latest prediction metrics",
                     interactive=False,

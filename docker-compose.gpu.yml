@@ -15,8 +15,9 @@ services:
       - CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0}
     volumes:
       - .:/workspace/vlm_finetune_benchmark
-      - ${HF_CACHE_DIR}:/models/huggingface
-      - ${MODELSCOPE_CACHE_DIR}:/models/modelscope
+      - ../embodied_vla_simulator:/workspace/embodied_vla_simulator:ro
+      - ${HF_CACHE_DIR:-./.cache/huggingface}:/models/huggingface
+      - ${MODELSCOPE_CACHE_DIR:-./.cache/modelscope}:/models/modelscope
     deploy:
       resources:
         reservations:
@@ -40,8 +41,9 @@ services:
       - CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0}
     volumes:
       - .:/workspace/vlm_finetune_benchmark
-      - ${HF_CACHE_DIR}:/models/huggingface
-      - ${MODELSCOPE_CACHE_DIR}:/models/modelscope
+      - ../embodied_vla_simulator:/workspace/embodied_vla_simulator:ro
+      - ${HF_CACHE_DIR:-./.cache/huggingface}:/models/huggingface
+      - ${MODELSCOPE_CACHE_DIR:-./.cache/modelscope}:/models/modelscope
     deploy:
       resources:
         reservations:

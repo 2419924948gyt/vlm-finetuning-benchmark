@@ -16,6 +16,13 @@ class Prediction:
     image: str
     model: str
     backend: str
+    task_type: str = "other"
+    change_type: str = "unknown"
+    answer_polarity: str = "unknown"
+    difficulty: str = "medium"
+    source: str = "manual"
+    split_group: str = ""
+    negative_of: str = ""
 
     def to_dict(self) -> dict[str, str]:
         return {
@@ -26,6 +33,13 @@ class Prediction:
             "image": self.image,
             "model": self.model,
             "backend": self.backend,
+            "task_type": self.task_type,
+            "change_type": self.change_type,
+            "answer_polarity": self.answer_polarity,
+            "difficulty": self.difficulty,
+            "source": self.source,
+            "split_group": self.split_group,
+            "negative_of": self.negative_of,
         }
 
 
@@ -47,6 +61,13 @@ class MockVLM:
                     image=str(Path(image_root) / sample.image),
                     model=self.model_name,
                     backend="mock",
+                    task_type=sample.task_type,
+                    change_type=sample.change_type,
+                    answer_polarity=sample.answer_polarity,
+                    difficulty=sample.difficulty,
+                    source=sample.source,
+                    split_group=sample.split_group,
+                    negative_of=sample.negative_of,
                 )
             )
         return predictions
@@ -142,6 +163,13 @@ class TransformersQwenVL:
                     image=str(image_path),
                     model=self.model_name_or_path if not self.adapter_path else f"{self.model_name_or_path}+{self.adapter_path}",
                     backend="transformers",
+                    task_type=sample.task_type,
+                    change_type=sample.change_type,
+                    answer_polarity=sample.answer_polarity,
+                    difficulty=sample.difficulty,
+                    source=sample.source,
+                    split_group=sample.split_group,
+                    negative_of=sample.negative_of,
                 )
             )
         return predictions

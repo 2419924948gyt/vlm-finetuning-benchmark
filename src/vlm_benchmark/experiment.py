@@ -37,7 +37,7 @@ def prediction_metric_rows(path: str | Path = "outputs/predictions_mock.jsonl") 
         if not line.strip():
             continue
         item = json.loads(line)
-        score = evaluate_answer(item["prediction"], item["reference"]).to_dict()
+        score = evaluate_answer(item["prediction"], item["reference"], item.get("question", "")).to_dict()
         rows.append(
             [
                 item.get("question", ""),
@@ -47,6 +47,9 @@ def prediction_metric_rows(path: str | Path = "outputs/predictions_mock.jsonl") 
                 score["bleu1"],
                 score["bleu4"],
                 score["rouge_l"],
+                score["polarity_correct"],
+                score["change_type_correct"],
+                score["hallucination_rate"],
             ]
         )
     return rows

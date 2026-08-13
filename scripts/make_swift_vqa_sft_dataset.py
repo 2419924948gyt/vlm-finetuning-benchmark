@@ -36,6 +36,13 @@ def main() -> None:
                 ],
                 "images": [sample.image],
                 "category": sample.category,
+                "task_type": sample.task_type,
+                "change_type": sample.change_type,
+                "answer_polarity": sample.answer_polarity,
+                "difficulty": sample.difficulty,
+                "source": sample.source,
+                "split_group": sample.split_group,
+                "negative_of": sample.negative_of,
             }
         )
 

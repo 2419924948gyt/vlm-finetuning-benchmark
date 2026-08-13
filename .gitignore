@@ -1,6 +1,7 @@
 # Local environment
 .env
 .venv/
+.cache/
 __pycache__/
 *.pyc
 .pytest_cache/
@@ -20,6 +21,22 @@ outputs/qwen_train.log
 outputs/**/logging.jsonl
 outputs/**/args.json
 outputs/**/trainer_state.json
+images/synthetic_change/
+images/synthetic_change_targeted/
+
+# Personal/local notes
+docs/PERSONAL_LEARNING_CN.md
+
+# Generated benchmark artifacts
+outputs/ablations/
+outputs/qwen_benchmark/
+outputs/benchmark_evidence_report.md
+outputs/benchmark_readiness.md
+outputs/*_dataset_audit.md
+outputs/*_prediction_summary.md
+outputs/*_readiness.md
+outputs/predictions_*_mock.jsonl
+outputs/eval_*_mock.md
 
 # Keep lightweight demo reports/results
 !outputs/

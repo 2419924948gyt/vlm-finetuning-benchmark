@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from src.vlm_benchmark.model_paths import HF_QWEN_ID, model_source_status, resolve_default_model
+from src.vlm_benchmark.model_paths import HF_QWEN_ID, _looks_like_model_dir, model_source_status, resolve_default_model
 
 
 class ModelPathTest(unittest.TestCase):
@@ -21,6 +21,10 @@ class ModelPathTest(unittest.TestCase):
             with patch("src.vlm_benchmark.model_paths.candidate_model_paths", return_value=[]):
                 self.assertEqual(resolve_default_model(), HF_QWEN_ID)
                 self.assertFalse(model_source_status()["is_local"])
+
+    def test_inaccessible_candidate_path_is_skipped(self):
+        with patch.object(Path, "exists", side_effect=PermissionError("denied")):
+            self.assertFalse(_looks_like_model_dir(Path("/root/.cache/modelscope/model")))
 
 
 if __name__ == "__main__":

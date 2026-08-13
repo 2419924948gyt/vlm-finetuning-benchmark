@@ -1,12 +1,18 @@
 from __future__ import annotations
 
+import argparse
 import json
 import platform
 import shutil
 import subprocess
+import sys
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Inspect CUDA availability for real VLM fine-tuning.")
+    parser.add_argument("--require-cuda", action="store_true", help="exit non-zero if CUDA is unavailable")
+    args = parser.parse_args()
+
     report = {
         "platform": platform.platform(),
         "python": platform.python_version(),
@@ -14,6 +20,13 @@ def main() -> None:
         "torch": _torch_status(),
     }
     print(json.dumps(report, ensure_ascii=False, indent=2))
+    if args.require_cuda and not _cuda_ready(report):
+        print("CUDA preflight failed: nvidia-smi and torch.cuda must both be available.", file=sys.stderr)
+        sys.exit(1)
+
+
+def _cuda_ready(report: dict) -> bool:
+    return bool(report["nvidia_smi"].get("available")) and bool(report["torch"].get("cuda_available"))
 
 
 def _nvidia_smi() -> dict[str, str | bool]:

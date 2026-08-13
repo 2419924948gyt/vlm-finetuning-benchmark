@@ -19,6 +19,13 @@ def to_qwen_vl_messages(sample: VLMSample) -> dict:
             },
         ],
         "category": sample.category,
+        "task_type": sample.task_type,
+        "change_type": sample.change_type,
+        "answer_polarity": sample.answer_polarity,
+        "difficulty": sample.difficulty,
+        "source": sample.source,
+        "split_group": sample.split_group,
+        "negative_of": sample.negative_of,
     }
 
 
@@ -30,5 +37,11 @@ def to_llava_record(sample: VLMSample) -> dict:
             {"from": "gpt", "value": sample.answer},
         ],
         "category": sample.category,
+        "task_type": sample.task_type,
+        "change_type": sample.change_type,
+        "answer_polarity": sample.answer_polarity,
+        "difficulty": sample.difficulty,
+        "source": sample.source,
+        "split_group": sample.split_group,
+        "negative_of": sample.negative_of,
     }
-

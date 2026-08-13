@@ -1,0 +1,42 @@
+base:
+  model: auto
+  train_file: outputs/dataset/synthetic_change_train_qwen_sft.jsonl
+  eval_file: outputs/dataset/synthetic_change_eval_24.jsonl
+  positive_only_file: outputs/dataset/synthetic_change_train_positive_only_qwen_sft.jsonl
+  targeted_failure_mix_file: outputs/dataset/synthetic_change_train_targeted_failure_mix_qwen_sft.jsonl
+  synthetic_change_file: outputs/dataset/synthetic_change_qwen_sft.jsonl
+  output_root: outputs/ablations
+  epochs: 1
+  batch_size: 1
+  gradient_accumulation_steps: 8
+  max_length: 1024
+  quant_bits: 4
+  torch_dtype: bfloat16
+  lora_rank: 8
+  learning_rate: 0.0001
+  seed: 42
+runs:
+  - run_id: baseline_rank8_lr1e-4
+    factor: baseline
+    value: rank8_lr1e-4_synthetic_train
+    expected_outcome: Leakage-controlled task-specific QLoRA baseline on the synthetic train split.
+  - run_id: rank16
+    factor: lora_rank
+    value: 16
+    lora_rank: 16
+    expected_outcome: Higher adapter capacity may improve semantic recall with modest memory increase.
+  - run_id: lr5e-5
+    factor: learning_rate
+    value: 0.00005
+    learning_rate: 0.00005
+    expected_outcome: Lower learning rate may reduce answer-format overfitting on small datasets.
+  - run_id: positive_only
+    factor: training_data
+    value: positive_only_no_hard_negatives
+    train_file: outputs/dataset/synthetic_change_train_positive_only_qwen_sft.jsonl
+    expected_outcome: Removing negative counterfactuals should reveal whether hard negatives suppress yes-biased hallucination.
+  - run_id: targeted_failure_mix
+    factor: training_data
+    value: baseline_plus_damage_building_fire_road_targeted_hard_cases
+    train_file: outputs/dataset/synthetic_change_train_targeted_failure_mix_qwen_sft.jsonl
+    expected_outcome: Targeted hard cases should improve weak validation slices without increasing yes-biased hallucination.

@@ -19,9 +19,12 @@ def main() -> None:
     parser.add_argument("--load-in-4bit", action="store_true")
     parser.add_argument("--allow-download", action="store_true", help="Allow Transformers to download the model if it is not cached locally.")
     parser.add_argument("--max-new-tokens", type=int, default=96)
+    parser.add_argument("--limit", type=int, default=0, help="evaluate only the first N samples when greater than zero")
     args = parser.parse_args()
 
     samples = load_samples(args.input)
+    if args.limit > 0:
+        samples = samples[: args.limit]
     if args.backend == "mock":
         runner = MockVLM()
     else:

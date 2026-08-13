@@ -7,3 +7,4 @@ datasets
 qwen-vl-utils
 bitsandbytes
 pillow
+ms-swift
